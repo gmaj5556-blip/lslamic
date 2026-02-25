@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>اتجاه القبلة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+
+<body>
+  <div class="bg-overlay"></div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="logo">☪</div>
+      <div>
+        <div class="brand-title">اتجاه القبلة</div>
+        <div class="brand-sub" id="qiblaLoc">جارٍ تحديد موقعك…</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-link" href="index.html">الرئيسية</a>
+      <a class="nav-link active" href="qibla.html">القبلة</a>
+      <a class="nav-link" href="radio.html">إذاعات</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero glass">
+      <div class="hero-top">
+        <div>
+          <h1>بوصلة القبلة</h1>
+          <p class="sub">
+            سيتم استخدام الموقع الجغرافي + حساسات الهاتف (إن وُجدت) لعرض اتجاه القبلة بسلاسة.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="qiblaLocateBtn">📍 تحديث الموقع</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <section class="card glass center">
+        <div class="card-title">
+          <span class="icon">🧭</span>
+          <h2>الاتجاه</h2>
+        </div>
+
+        <div class="compass" aria-label="Qibla Compass">
+          <div class="compass-ring"></div>
+
+          <div class="compass-face">
+            <div class="mark n">N</div>
+            <div class="mark e">E</div>
+            <div class="mark s">S</div>
+            <div class="mark w">W</div>
+
+            <div class="needle" id="needle">
+              <div class="needle-head"></div>
+              <div class="needle-tail"></div>
+            </div>
+
+            <div class="kaaba">🕋</div>
+          </div>
+        </div>
+
+        <div class="qibla-readout">
+          <div class="pill">زاوية القبلة: <strong id="qiblaDeg">—</strong>°</div>
+          <div class="pill">اتجاه جهازك: <strong id="deviceDeg">—</strong>°</div>
+        </div>
+
+        <div class="hint" id="sensorHint">
+          إذا لم تعمل البوصلة: افتح الموقع على الهاتف واسمح بالأذونات.
+        </div>
+      </section>
+
+      <section class="card glass">
+        <div class="card-title">
+          <span class="icon">✨</span>
+          <h2>نصائح</h2>
+        </div>
+        <ul class="list">
+          <li>ضع الهاتف على سطح مستوٍ لتحصل على قراءة أدق.</li>
+          <li>إذا لاحظت انحرافًا، حرّك الهاتف بشكل رقم 8 لإعادة المعايرة.</li>
+          <li>بدون حساسات: سنعرض اتجاه القبلة كزاوية ثابتة.</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner glass">
+      <span>Qibla Direction by AlAdhan API</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/qibla.js"></script>
+</body>
+</html>

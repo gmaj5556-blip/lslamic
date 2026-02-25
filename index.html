@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مواقيت الصلاة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+
+<body>
+  <div class="bg-overlay"></div>
+
+  <!-- First-visit popup -->
+  <div class="modal-backdrop" id="popupBackdrop" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-badge">🤍</div>
+      <h3>صلّي على النبي ﷺ</h3>
+      <p>اللهم صلِّ وسلم وبارك على سيدنا محمد</p>
+      <button class="btn btn-primary" id="closePopup">حسنًا</button>
+    </div>
+  </div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="logo">☪</div>
+      <div>
+        <div class="brand-title">مواقيت الصلاة</div>
+        <div class="brand-sub" id="locationText">جارٍ تحديد موقعك…</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-link active" href="index.html">الرئيسية</a>
+      <a class="nav-link" href="qibla.html">القبلة</a>
+      <a class="nav-link" href="radio.html">إذاعات</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero glass">
+      <div class="hero-top">
+        <div>
+          <h1>أوقات الصلاة اليوم</h1>
+          <div class="dates">
+            <span class="pill" id="gregDate">—</span>
+            <span class="pill" id="hijriDate">—</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-ghost" id="useMyLocation">📍 استخدام موقعي</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="field">
+          <label>المدينة</label>
+          <input id="cityInput" type="text" placeholder="مثال: Alexandria" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label>الدولة</label>
+          <input id="countryInput" type="text" placeholder="مثال: Egypt" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label>طريقة الحساب</label>
+          <select id="methodSelect">
+            <option value="5">5 — Egyptian General Authority</option>
+            <option value="4">4 — Umm Al-Qura</option>
+            <option value="2">2 — ISNA</option>
+            <option value="3">3 — MWL</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="searchBtn">عرض المواقيت</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <section class="card glass">
+        <div class="card-title">
+          <span class="icon">🕌</span>
+          <h2>الصلاة القادمة</h2>
+        </div>
+
+        <div class="next-wrap">
+          <div>
+            <div class="next-name" id="nextPrayerName">—</div>
+            <div class="next-time" id="nextPrayerTime">—</div>
+          </div>
+          <div class="countdown">
+            <div class="countdown-label">متبقي</div>
+            <div class="countdown-time" id="countdown">--:--:--</div>
+          </div>
+        </div>
+
+        <div class="hint" id="hintText">سيتم إبراز الصلاة القادمة تلقائيًا.</div>
+      </section>
+
+      <section class="card glass">
+        <div class="card-title">
+          <span class="icon">⏱️</span>
+          <h2>مواقيت اليوم</h2>
+        </div>
+
+        <div class="times" id="timesList">
+          <!-- rows injected -->
+        </div>
+
+        <div class="mini-note">
+          * تعتمد الأوقات على موقعك وطريقة الحساب.
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner glass">
+      <span>واجهة هادئة — ثيم أخضر داكن</span>
+      <span class="dot">•</span>
+      <span>Prayer Times by AlAdhan API</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
